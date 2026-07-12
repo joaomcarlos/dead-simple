@@ -1,0 +1,49 @@
+name: Example bug
+description: Report behavior in an included example that is incorrect or misleading.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping keep the examples correct and safe.
+  - type: dropdown
+    id: example
+    attributes:
+      label: Example
+      options:
+        - Werkzeug contracts API
+        - FastAPI contracts API
+        - FastStream payments
+        - Repository tooling or documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include the command, observed result, and expected result.
+      placeholder: I ran ... and expected ... but saw ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Runtime version, operating system, dependency version, and any relevant configuration.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add a minimal reproduction, logs, or screenshots with secrets removed.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues for the same report.
+          required: true
+        - label: This report does not contain credentials or private data.
+          required: true

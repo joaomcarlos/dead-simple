@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /examples/python/werkzeug-contracts-api
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /examples/python/fastapi-contracts-api
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /examples/python/faststream-payments
+    schedule:
+      interval: weekly

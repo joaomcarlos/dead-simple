@@ -1,0 +1,62 @@
+name: Examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    name: DEAD Simple structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python scripts/check_structure.py
+
+  python-examples:
+    name: ${{ matrix.example.name }} / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        example:
+          - name: Werkzeug
+            path: examples/python/werkzeug-contracts-api
+            extra: test
+          - name: FastAPI
+            path: examples/python/fastapi-contracts-api
+            extra: test
+          - name: FastStream
+            path: examples/python/faststream-payments
+            extra: dev
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: ${{ matrix.example.path }}/pyproject.toml
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install --editable ".[${{ matrix.example.extra }}]"
+        working-directory: ${{ matrix.example.path }}
+      - run: python -m compileall -q app tests
+        working-directory: ${{ matrix.example.path }}
+      - run: python -m pytest
+        working-directory: ${{ matrix.example.path }}
+      - if: matrix.example.name == 'Werkzeug'
+        run: python -m mypy app
+        working-directory: ${{ matrix.example.path }}
+      - if: matrix.example.name == 'FastAPI'
+        run: python -m ruff check . && python -m ruff format --check .
+        working-directory: ${{ matrix.example.path }}
+      - if: matrix.example.name == 'FastStream'
+        run: python -m ruff check . && python -m ruff format --check . && python -m mypy app scripts tests
+        working-directory: ${{ matrix.example.path }}

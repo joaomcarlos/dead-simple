@@ -1,0 +1,34 @@
+name: Specification proposal
+description: Clarify or evolve a DEAD Simple rule.
+title: "[Spec]: "
+labels: [specification]
+body:
+  - type: textarea
+    id: ambiguity
+    attributes:
+      label: Problem or ambiguity
+      description: Describe the real project-structure decision that is difficult under the current specification.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current structure
+      description: Show the smallest relevant directory tree.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed rule or clarification
+      description: Explain how it stays deterministic, extendable, agnostic, dependable, and simple.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Trade-offs
+      description: Which existing guidance or examples would this affect?
+    validations:
+      required: true

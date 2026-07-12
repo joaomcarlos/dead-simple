@@ -1,0 +1,35 @@
+name: Example request
+description: Propose a focused language or framework example.
+title: "[Example]: "
+labels: [example]
+body:
+  - type: input
+    id: ecosystem
+    attributes:
+      label: Language and framework
+      placeholder: TypeScript and Hono
+    validations:
+      required: true
+  - type: input
+    id: scenario
+    attributes:
+      label: Realistic scenario
+      placeholder: Inventory reservations over HTTP
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: What would this example teach?
+      description: Explain which boundary or ecosystem convention is not covered today.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: The scenario can remain readable in one sitting.
+          required: true
+        - label: Tests can run without a required external service.
+          required: true

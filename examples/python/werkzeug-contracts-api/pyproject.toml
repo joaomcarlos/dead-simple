@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dead-simple-werkzeug-contracts-api"
+version = "0.1.0"
+description = "A minimal contract-management API demonstrating the DEAD Simple project structure with Werkzeug"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "Werkzeug>=3.1,<4",
+]
+
+[project.optional-dependencies]
+test = [
+  "mypy>=1.14,<2",
+  "pytest>=8,<9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
